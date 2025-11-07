@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>Add Patient</title></head>
+<body>
+  
+  <h2>Add New Patient</h2>
+<form action="/add-patient" method="POST">
+  <input type="hidden" name="userId" value="<%= userId %>" />
+  <input type="text" name="name" placeholder="Patient Name" required /><br>
+  <input type="number" name="age" placeholder="Age" required /><br>
+    
+  <button type="submit">Add Patient</button>
+</form>
+
+</body>
+</html>

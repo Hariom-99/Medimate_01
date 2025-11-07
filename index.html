@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drug Compatibility Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            color: #333;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            
+            /* Translucent Background */
+            background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), url('https://images.unsplash.com/photo-1585435017163-54602f3c7e77?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTMzNXwwfDF8c2VhcmNofDEyfHxtZWRpY2luZXxlbnwwfHx8fDE3MjY1ODQ3MTB8MA&ixlib=rb-4.0.3&q=80&w=1080');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85); /* Slightly transparent white container */
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            margin: auto;
+        }
+
+        /* Navigation Bar Styles */
+        nav {
+            background: #4a90e2;
+            padding: 1rem;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav li {
+            margin: 0 1rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #d1d1d1;
+        }
+
+        /* Main Content Padding to accommodate fixed nav bar */
+        body > div:first-of-type {
+            margin-top: 80px; 
+        }
+
+        h1 {
+            color: #4a90e2;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #4a90e2;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #357abd;
+        }
+
+        .result-box {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            min-height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        /* Loading spinner styles */
+        .spinner-container {
+            display: none;
+            margin-top: 2rem;
+        }
+
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border-left-color: #4a90e2;
+            animation: spin 1s ease-in-out infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Footer Styles */
+        footer {
+            margin-top: auto; /* Pushes the footer to the bottom */
+            padding: 1rem;
+            background: #333;
+            color: white;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="/landing_page">Home</a></li>
+            <li><a href="/profile">Profile</a></li>
+            <li><a href="/">Checker</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>💊 Drug Compatibility Checker</h1>
+        <form id="checker-form">
+            <div class="input-group">
+                <label for="medicine-name">Medicine Name:</label>
+                <input type="text" id="medicine-name" required placeholder="e.g., Aspirin">
+            </div>
+            <div class="input-group">
+                <label for="allergen-name">Allergen (Drug/Ingredient):</label>
+                <input type="text" id="allergen-name" required placeholder="e.g., Ibuprofen">
+            </div>
+            <button type="submit">Check Compatibility</button>
+        </form>
+        <div id="result-container" class="result-box">
+            <p id="result-text">Enter details and click 'Check' to see the result.</p>
+        </div>
+        <div id="loading-spinner" class="spinner-container">
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 MediMate. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
